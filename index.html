@@ -8,62 +8,157 @@
       content="Bella Maguire's AI for Interdisciplinary Design Portfolio."
     />
     <title>AI for Interdisciplinary Design Portfolio — Bella Maguire</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="style-preview.css" />
   </head>
   <body>
-    <main>
-      <header class="page-frame hero">
-        <h1>AI for Interdisciplinary<br />Design Portfolio</h1>
-        <p class="name">Bella Maguire</p>
-      </header>
+    <main class="preview-shell">
+      <section class="preview-cover" aria-labelledby="preview-title" data-title-card>
+        <div class="preview-cover__meta">
+          <p>Bella Maguire</p>
+          <p>Selected work / 2026</p>
+        </div>
 
-      <section class="page-frame flow" aria-labelledby="flow-title">
-        <h2 class="visually-hidden" id="flow-title">Interactive color flow</h2>
-        <p class="flow-instruction">Hover or click to see the colors flow.</p>
-        <div class="flow-canvas-frame">
+        <div class="preview-title-stage" data-title-stage>
+          <h1
+            id="preview-title"
+            aria-label="AI for Interdisciplinary Design Portfolio"
+            data-moving-title
+          >
+            <span class="preview-title-line">AI for Interdisciplinary</span>
+            <span class="preview-title-line">Design Portfolio</span>
+          </h1>
+          <button
+            class="title-sticker"
+            type="button"
+            aria-pressed="false"
+            aria-label="Start the title movement"
+            data-title-toggle
+          >
+            Press here!
+          </button>
+          <p class="preview-visually-hidden" aria-live="polite" data-title-status>
+            Title movement ready.
+          </p>
+        </div>
+
+        <div class="preview-cover__index" aria-label="Featured projects">
+          <span>Album Cover</span>
+          <span>FutureSpace Studio</span>
+          <span>The Room Remembers</span>
+        </div>
+      </section>
+
+      <section class="preview-index" aria-labelledby="index-title">
+        <div class="preview-index__intro">
+          <div>
+            <p class="eyebrow">Portfolio / Index</p>
+            <p class="preview-index__statement">
+              Design work across image-making, spatial environments, and interactive
+              narrative.
+            </p>
+          </div>
+          <ol class="preview-index__list">
+            <li><span>01</span> Album Cover Design</li>
+            <li><span>02</span> FutureSpace Studio</li>
+            <li><span>03</span> The Room Remembers</li>
+          </ol>
+        </div>
+
+        <div class="preview-project-carousel" data-project-carousel>
+          <div class="preview-projects" data-project-track>
+            <a href="album-cover.html?portfolio-style=2" class="preview-project">
+              <div class="preview-project__image">
+                <img
+                  src="assets/images/album-cover-final.webp"
+                  alt="Album cover for Losing Control by Poolside"
+                />
+              </div>
+              <span><b>01</b> Album Cover Design</span>
+            </a>
+            <a href="studio.html?portfolio-style=2" class="preview-project">
+              <div class="preview-project__image">
+                <img
+                  src="assets/images/studio-final.webp"
+                  alt="FutureSpace multidisciplinary studio environment"
+                />
+              </div>
+              <span><b>02</b> FutureSpace Studio</span>
+            </a>
+            <a href="game.html?portfolio-style=2" class="preview-project preview-project--wide">
+              <div class="preview-project__image">
+                <img
+                  src="assets/images/room-remembers-concept.jpg"
+                  alt="Warm bedroom opening into the inverse room in The Room Remembers"
+                  width="1600"
+                  height="800"
+                />
+              </div>
+              <span><b>03</b> The Room Remembers</span>
+            </a>
+          </div>
+          <div class="preview-project-carousel__controls">
+            <p aria-live="polite" data-project-status>Projects 1–2 of 3</p>
+            <div>
+              <button type="button" aria-label="Show previous projects" data-project-previous>←</button>
+              <button type="button" aria-label="Show next projects" data-project-next>→</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="index-title">Index</h2>
+      </section>
+
+      <section class="preview-flow" aria-labelledby="flow-preview-title">
+        <header class="preview-section-heading">
+          <div>
+            <p class="eyebrow">Interactive study / 01</p>
+            <h2 id="flow-preview-title">Color Flow</h2>
+          </div>
+          <p>Press a blob to split it. Drag matching colors together to merge them.</p>
+        </header>
+        <div class="preview-flow__frame">
           <canvas
             id="flow-canvas"
-            aria-label="An interactive field of flowing red, ochre, green, and cream color. Hover to reshape the flow or click to send a ripple through it."
+            aria-label="An interactive lava-lamp field of blue and cream blobs. Press a blob to split it, or drag matching colors together to merge them."
           ></canvas>
         </div>
       </section>
 
-      <section class="page-frame project-grid" aria-labelledby="projects-title">
-        <h2 class="visually-hidden" id="projects-title">Projects</h2>
+      <section class="preview-feature" aria-labelledby="feature-title">
+        <figure class="preview-feature__image">
+          <img
+            src="assets/images/room-remembers-concept.jpg"
+            alt="Concept artwork for The Room Remembers showing warm and inverse bedrooms"
+            width="1600"
+            height="800"
+          />
+        </figure>
 
-        <a class="project-preview" href="album-cover.html">
-          <span class="project-image project-image--cover">
-            <img
-              src="assets/images/album-cover-final.webp"
-              alt="Album cover for Losing Control by Poolside, with flowing red, green, ochre, and cream forms"
-            />
-          </span>
-          <span class="project-title">Album Cover Design</span>
-        </a>
-
-        <a class="project-preview" href="studio.html">
-          <span class="project-image project-image--studio">
-            <img
-              src="assets/images/studio-final.webp"
-              alt="Rendered interior of the FutureSpace multidisciplinary design studio"
-            />
-          </span>
-          <span class="project-title">FutureSpace Studio Environment</span>
-        </a>
-
-        <a class="project-preview" href="game.html">
-          <span class="project-image project-image--game">
-            <img
-              src="assets/images/room-remembers-concept.jpg"
-              alt="Warm childhood bedroom opening into an inverted blue room for The Room Remembers"
-              width="1600"
-              height="800"
-              loading="lazy"
-            />
-          </span>
-          <span class="project-title">The Room Remembers</span>
-        </a>
+        <div class="preview-feature__copy">
+          <p class="eyebrow">Featured project / 03</p>
+          <h2 id="feature-title">The Room<br />Remembers</h2>
+          <div class="preview-feature__details">
+            <div>
+              <span>Project</span>
+              <p>Surreal 2D exploration game</p>
+            </div>
+            <div>
+              <span>Focus</span>
+              <p>Memory, identity, and unreliable perception</p>
+            </div>
+            <div>
+              <span>Format</span>
+              <p>Game proposal and playable prototype</p>
+            </div>
+          </div>
+          <a class="preview-feature__link" href="game.html?portfolio-style=2">View project <span>↗</span></a>
+        </div>
       </section>
+
+      <footer class="preview-footer">
+        <p>Bella Maguire</p>
+        <p>AI for Interdisciplinary Design Portfolio</p>
+      </footer>
     </main>
 
     <script src="script.js"></script>

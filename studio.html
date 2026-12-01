@@ -8,76 +8,98 @@
       content="FutureSpace multidisciplinary studio environment project by Bella Maguire."
     />
     <title>FutureSpace Studio Environment — Bella Maguire</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="project-style-preview.css" />
   </head>
-  <body class="project-page">
-    <header class="page-frame project-nav">
-      <a class="project-nav__name" href="index.html">Bella Maguire</a>
-      <nav class="project-nav__links" aria-label="Portfolio navigation">
-        <a href="index.html">Home</a>
-        <a href="album-cover.html">Album Cover</a>
-        <a href="studio.html" aria-current="page">FutureSpace Studio</a>
-        <a href="game-proposal.html">Game Proposal</a>
-        <a href="game.html">Playable Game</a>
-      </nav>
-    </header>
-
-    <main>
-      <header class="page-frame project-header">
-        <h1 class="project-heading">FutureSpace Studio Environment</h1>
-        <p class="project-intro">
-          A multidisciplinary studio concept designed for collaborative, client, and focused work.
-        </p>
+  <body>
+    <main class="project-style-shell">
+      <header class="project-preview-nav">
+        <a class="project-preview-nav__name" href="index.html?portfolio-style=2">Bella Maguire</a>
+        <nav aria-label="Portfolio navigation">
+          <a href="index.html?portfolio-style=2">Index</a>
+          <a href="album-cover.html?portfolio-style=2">01 Album</a>
+          <a href="studio.html?portfolio-style=2" aria-current="page">02 Studio</a>
+          <a href="game.html?portfolio-style=2">03 Game</a>
+        </nav>
       </header>
 
-      <figure class="page-frame studio-hero">
-        <img
-          src="assets/images/studio-final.webp"
-          alt="Final Blender rendering of the FutureSpace studio environment"
-          width="1280"
-          height="720"
-        />
-      </figure>
+      <header class="project-masthead project-panel">
+        <div class="project-masthead__top">
+          <span>Selected work / 02</span>
+          <span>Spatial environment</span>
+          <span>2026</span>
+        </div>
+        <h1><span>FutureSpace</span><span>Studio</span></h1>
+        <div class="project-masthead__meta">
+          <div>Environment design</div>
+          <div>Concept + final render</div>
+          <div>Bella Maguire</div>
+        </div>
+      </header>
 
-      <section class="page-frame project-section project-copy" aria-labelledby="studio-brief-title">
-        <h2 id="studio-brief-title">Project brief</h2>
-        <p>
-          The studio was planned for 20 people with grouped desks, low partitions,
-          private rooms for designer and client work, modular seating, natural light,
-          biophilic details, and a large screen for sharing ideas.
-        </p>
+      <section class="project-panel project-section" aria-labelledby="studio-final-title">
+        <header class="project-section__heading">
+          <div>
+            <p class="eyebrow">Final environment / 01</p>
+            <h2 id="studio-final-title">Studio<br />Render</h2>
+          </div>
+          <p>A multidisciplinary studio planned for collaborative, client, and focused work.</p>
+        </header>
+        <figure class="project-hero-figure">
+          <img
+            src="assets/images/studio-final.webp"
+            alt="Final Blender rendering of the FutureSpace studio environment"
+            width="1280"
+            height="720"
+          />
+          <figcaption><span>01</span>Final Blender render</figcaption>
+        </figure>
       </section>
 
-      <section class="page-frame project-section" aria-labelledby="studio-stills-title">
-        <h2 id="studio-stills-title">Studio stills</h2>
-        <div class="studio-stills">
+      <section class="project-panel project-section" aria-labelledby="studio-brief-title">
+        <div class="project-copy-grid">
+          <div>
+            <p class="eyebrow">Project brief / 02</p>
+            <h2 id="studio-brief-title">Designed<br />for 20</h2>
+          </div>
+          <div class="project-copy">
+            <p>
+              The studio was planned for 20 people with grouped desks, low partitions,
+              private rooms for designer and client work, modular seating, natural light,
+              biophilic details, and a large screen for sharing ideas.
+            </p>
+            <dl class="detail-list">
+              <div><dt>Use</dt><dd>Collaborative, client, and focused work</dd></div>
+              <div><dt>Features</dt><dd>Grouped desks, private rooms, and modular seating</dd></div>
+              <div><dt>Output</dt><dd>Concept reference and final Blender render</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-panel project-section" aria-labelledby="studio-stills-title">
+        <header class="project-section__heading">
+          <div>
+            <p class="eyebrow">Development / 03</p>
+            <h2 id="studio-stills-title">Stills</h2>
+          </div>
+          <p>The reference and final rendering remain at their original widescreen proportions.</p>
+        </header>
+        <div class="project-gallery">
           <figure>
-            <img
-              src="assets/images/studio-concept.webp"
-              alt="AI-generated concept reference for the FutureSpace studio"
-              width="1600"
-              height="900"
-              loading="lazy"
-            />
-            <figcaption>Concept reference</figcaption>
+            <img src="assets/images/studio-concept.webp" alt="AI-generated concept reference for the FutureSpace studio" width="1600" height="900" loading="lazy" />
+            <figcaption><span>01</span>Concept reference</figcaption>
           </figure>
           <figure>
-            <img
-              src="assets/images/studio-final.webp"
-              alt="Final Blender rendering showing collaborative desks, meeting room, lounge seating, and wall display"
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
-            <figcaption>Final Blender render</figcaption>
+            <img src="assets/images/studio-final.webp" alt="Final Blender rendering showing collaborative desks, meeting room, lounge seating, and wall display" width="1280" height="720" loading="lazy" />
+            <figcaption><span>02</span>Final Blender render</figcaption>
           </figure>
         </div>
       </section>
 
-      <nav class="page-frame project-footer" aria-label="Project navigation">
-        <a href="album-cover.html">Previous: Album Cover</a>
-        <a href="game-proposal.html">Next: Game Proposal</a>
-      </nav>
+      <footer class="project-preview-footer">
+        <a href="album-cover.html?portfolio-style=2">← Previous: Album Cover</a>
+        <a href="game.html?portfolio-style=2">Next: The Room Remembers →</a>
+      </footer>
     </main>
   </body>
 </html>

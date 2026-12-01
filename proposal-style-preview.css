@@ -1,0 +1,302 @@
+:root {
+  --blue: #0000ff;
+  --yellow: #f2dc5d;
+  --ink: #050505;
+  --paper: #f4f1ea;
+  --panel-soft: #e9e6dd;
+  --line: rgba(5, 5, 5, 0.24);
+  --serif: "Bodoni 72", Didot, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+html,
+.proposal-page {
+  background: var(--ink);
+}
+
+.proposal-page {
+  --proposal-soft: var(--panel-soft);
+  --proposal-muted: #5d5c57;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.proposal-page > .project-nav,
+.proposal-page main > .page-frame {
+  width: min(calc(100% - 3rem), 77rem);
+  margin-inline: auto;
+}
+
+.proposal-page > .project-nav {
+  margin-top: clamp(1.5rem, 6vw, 5rem);
+  padding: 1rem clamp(1rem, 2vw, 1.6rem);
+  border: 0;
+  background: var(--paper);
+}
+
+.proposal-page .project-nav__name,
+.proposal-page .project-nav__links a,
+.proposal-page .project-footer a {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.proposal-page main {
+  display: grid;
+  gap: 0.65rem;
+  padding-block: 0.65rem clamp(1.5rem, 6vw, 5rem);
+}
+
+.proposal-page main > .page-frame {
+  background: var(--paper);
+}
+
+.proposal-page main > .proposal-header {
+  display: flex;
+  min-height: min(43rem, 76vh);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  background: var(--blue);
+}
+
+.proposal-page .proposal-kicker,
+.proposal-page .section-number,
+.proposal-page .card-number,
+.proposal-page .week-label {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.proposal-page .proposal-header .project-heading {
+  max-width: 10ch;
+  margin: auto 0;
+  font-family: var(--serif);
+  font-size: clamp(4rem, 10vw, 8.4rem);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.8;
+}
+
+.proposal-page .proposal-header .project-intro {
+  max-width: 31rem;
+  margin: 0 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.proposal-page .proposal-hero {
+  margin-block: 0;
+  padding: clamp(1rem, 2vw, 1.6rem);
+}
+
+.proposal-page .proposal-hero figcaption,
+.proposal-page .case-gallery figcaption,
+.proposal-page .visual-reference figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--serif);
+  font-size: clamp(0.88rem, 1.4vw, 1.08rem);
+  line-height: 1.25;
+}
+
+.proposal-page .proposal-index {
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border: 0;
+}
+
+.proposal-page .proposal-index a {
+  padding: 1rem 1rem 1rem 0;
+  border-color: var(--line);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proposal-page .proposal-index span {
+  color: var(--blue);
+}
+
+.proposal-page .project-section {
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 0;
+}
+
+.proposal-page .proposal-section__heading {
+  grid-template-columns: clamp(2.5rem, 6vw, 5rem) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.proposal-page .section-number {
+  padding-top: 0.45rem;
+  color: var(--blue);
+}
+
+.proposal-page .project-section .proposal-section__heading h2 {
+  max-width: 17ch;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.proposal-page .proposal-copy p,
+.proposal-page .proposal-lead,
+.proposal-page .narrative-grid p,
+.proposal-page .proposal-callout p,
+.proposal-page .style-grid p,
+.proposal-page .week-grid p {
+  font-family: var(--sans);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.proposal-page .proposal-subheading,
+.proposal-page .memory-demo__header h3,
+.proposal-page .proposal-card h3,
+.proposal-page .proposal-card h4,
+.proposal-page .event-card h4,
+.proposal-page .storyboard-card h4,
+.proposal-page .narrative-grid h3,
+.proposal-page .style-grid h3,
+.proposal-page .sound-reference-list h4,
+.proposal-page .week-grid h3,
+.proposal-page .proposal-callout h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.proposal-page .proposal-subheading {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.95;
+}
+
+.proposal-page .proposal-card,
+.proposal-page .narrative-grid article,
+.proposal-page .style-grid article,
+.proposal-page .sound-reference-list article,
+.proposal-page .week-grid article {
+  border-color: var(--line);
+}
+
+.proposal-page .proposal-card h3,
+.proposal-page .proposal-card h4,
+.proposal-page .narrative-grid h3,
+.proposal-page .style-grid h3,
+.proposal-page .week-grid h3 {
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+}
+
+.proposal-page .event-card,
+.proposal-page .journey-flow li,
+.proposal-page .memory-demo {
+  background: var(--panel-soft);
+}
+
+.proposal-page .event-card {
+  border-top: 3px solid var(--blue);
+}
+
+.proposal-page .proposal-callout {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.proposal-page .proposal-callout a,
+.proposal-page .proposal-callout .proposal-kicker {
+  color: inherit;
+}
+
+.proposal-page .ai-exchange {
+  border-left-color: var(--blue);
+}
+
+.proposal-page .journey-flow span,
+.proposal-page .event-card h4 span {
+  color: var(--blue);
+}
+
+.proposal-page .memory-demo {
+  border-color: var(--line);
+}
+
+.proposal-page .memory-object {
+  background: var(--paper);
+}
+
+.proposal-page .memory-sound[aria-pressed="true"],
+.proposal-page .memory-object:hover,
+.proposal-page .memory-object:focus-visible,
+.proposal-page .memory-object[aria-pressed="true"] {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.proposal-page .memory-sound:focus-visible,
+.proposal-page .memory-reset:focus-visible,
+.proposal-page .memory-object:focus-visible,
+.proposal-page .memory-location:focus-visible,
+.proposal-page .proposal-section a:focus-visible,
+.proposal-page .project-nav a:focus-visible,
+.proposal-page .project-footer a:focus-visible {
+  outline-color: var(--blue);
+}
+
+.proposal-page .annotation-list span {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.proposal-page .project-footer {
+  padding: 1rem clamp(1rem, 2vw, 1.6rem);
+  border: 0;
+}
+
+@media (max-width: 50rem) {
+  .proposal-page > .project-nav,
+  .proposal-page main > .page-frame {
+    width: min(calc(100% - 1rem), 77rem);
+  }
+
+  .proposal-page > .project-nav {
+    margin-top: 0.5rem;
+  }
+
+  .proposal-page main > .proposal-header {
+    min-height: 36rem;
+  }
+
+  .proposal-page .proposal-header .project-heading {
+    font-size: clamp(3.2rem, 15vw, 6rem);
+  }
+
+  .proposal-page .proposal-header .project-intro {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 31rem) {
+  .proposal-page .proposal-section__heading {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .proposal-page .project-section .proposal-section__heading h2 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    overflow-wrap: anywhere;
+  }
+}

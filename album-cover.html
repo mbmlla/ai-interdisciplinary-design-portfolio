@@ -8,91 +8,91 @@
       content="Album cover design project by Bella Maguire."
     />
     <title>Album Cover Design — Bella Maguire</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="project-style-preview.css" />
   </head>
-  <body class="project-page">
-    <header class="page-frame project-nav">
-      <a class="project-nav__name" href="index.html">Bella Maguire</a>
-      <nav class="project-nav__links" aria-label="Portfolio navigation">
-        <a href="index.html">Home</a>
-        <a href="album-cover.html" aria-current="page">Album Cover</a>
-        <a href="studio.html">FutureSpace Studio</a>
-        <a href="game-proposal.html">Game Proposal</a>
-        <a href="game.html">Playable Game</a>
-      </nav>
-    </header>
-
-    <main>
-      <header class="page-frame project-header">
-        <h1 class="project-heading">Album Cover Design</h1>
-        <p class="project-intro">
-          Album artwork for “Losing Control (Satin Jackets Remix)” by Poolside.
-        </p>
+  <body>
+    <main class="project-style-shell">
+      <header class="project-preview-nav">
+        <a class="project-preview-nav__name" href="index.html?portfolio-style=2">Bella Maguire</a>
+        <nav aria-label="Portfolio navigation">
+          <a href="index.html?portfolio-style=2">Index</a>
+          <a href="album-cover.html?portfolio-style=2" aria-current="page">01 Album</a>
+          <a href="studio.html?portfolio-style=2">02 Studio</a>
+          <a href="game.html?portfolio-style=2">03 Game</a>
+        </nav>
       </header>
 
-      <section class="page-frame project-section" aria-labelledby="final-cover-title">
-        <h2 id="final-cover-title">Final cover</h2>
-        <figure class="final-cover-figure">
-          <img
-            class="final-cover-art"
-            src="Albumcoverdone.jpg"
-            alt="Complete final album cover for Losing Control by Poolside"
-            width="554"
-            height="553"
-          />
-        </figure>
+      <header class="project-masthead project-panel">
+        <div class="project-masthead__top">
+          <span>Selected work / 01</span>
+          <span>Image making</span>
+          <span>2026</span>
+        </div>
+        <h1><span>Album Cover</span><span>Design</span></h1>
+        <div class="project-masthead__meta">
+          <div>Poolside</div>
+          <div>Final artwork + process</div>
+          <div>Bella Maguire</div>
+        </div>
+      </header>
+
+      <section class="project-panel project-section" aria-labelledby="album-final-title">
+        <div class="project-media-layout project-media-layout--cover">
+          <figure>
+            <img
+              src="Albumcoverdone.jpg"
+              alt="Complete final album cover for Losing Control by Poolside"
+              width="554"
+              height="553"
+            />
+          </figure>
+          <div class="project-media-copy">
+            <p class="eyebrow">Final artwork / 01</p>
+            <h2 id="album-final-title">Losing<br />Control</h2>
+            <p>
+              Album artwork for “Losing Control (Satin Jackets Remix)” by Poolside.
+            </p>
+            <dl class="detail-list">
+              <div><dt>Format</dt><dd>Square album artwork</dd></div>
+              <div><dt>Focus</dt><dd>Flowing form, color, and composition</dd></div>
+              <div><dt>Output</dt><dd>Complete final cover and four process studies</dd></div>
+            </dl>
+          </div>
+        </div>
       </section>
 
-      <section class="page-frame project-section" aria-labelledby="cover-process-title">
-        <h2 id="cover-process-title">Process</h2>
-        <div class="process-grid">
+      <section class="project-panel project-section" aria-labelledby="album-process-title">
+        <header class="project-section__heading">
+          <div>
+            <p class="eyebrow">Development / 02</p>
+            <h2 id="album-process-title">Process</h2>
+          </div>
+          <p>Four square studies show the progression from tonal form to the final color direction.</p>
+        </header>
+        <div class="project-gallery">
           <figure>
-            <img
-              src="assets/images/album-process-monochrome.webp"
-              alt="Early monochrome flowing-form exploration"
-              width="1254"
-              height="1254"
-              loading="lazy"
-            />
-            <figcaption>Monochrome exploration</figcaption>
+            <img src="assets/images/album-process-monochrome.webp" alt="Early monochrome flowing-form exploration" width="1254" height="1254" loading="lazy" />
+            <figcaption><span>01</span>Monochrome exploration</figcaption>
           </figure>
           <figure>
-            <img
-              src="assets/images/album-process-tonal.webp"
-              alt="Refined monochrome flowing-form composition"
-              width="1254"
-              height="1254"
-              loading="lazy"
-            />
-            <figcaption>Tonal refinement</figcaption>
+            <img src="assets/images/album-process-tonal.webp" alt="Refined monochrome flowing-form composition" width="1254" height="1254" loading="lazy" />
+            <figcaption><span>02</span>Tonal refinement</figcaption>
           </figure>
           <figure>
-            <img
-              src="assets/images/album-process-color.webp"
-              alt="Color development using red, green, ochre, and cream"
-              width="1254"
-              height="1254"
-              loading="lazy"
-            />
-            <figcaption>Color development</figcaption>
+            <img src="assets/images/album-process-color.webp" alt="Color development using red, green, ochre, and cream" width="1254" height="1254" loading="lazy" />
+            <figcaption><span>03</span>Color development</figcaption>
           </figure>
           <figure>
-            <img
-              src="assets/images/album-process-revised.webp"
-              alt="Revised cover composition with a translucent red central circle"
-              width="1254"
-              height="1254"
-              loading="lazy"
-            />
-            <figcaption>Central-form revision</figcaption>
+            <img src="assets/images/album-process-revised.webp" alt="Revised cover composition with a translucent red central circle" width="1254" height="1254" loading="lazy" />
+            <figcaption><span>04</span>Central-form revision</figcaption>
           </figure>
         </div>
       </section>
 
-      <nav class="page-frame project-footer" aria-label="Project navigation">
-        <a href="index.html">Back to home</a>
-        <a href="studio.html">Next: FutureSpace Studio</a>
-      </nav>
+      <footer class="project-preview-footer">
+        <a href="index.html?portfolio-style=2">Back to index</a>
+        <a href="studio.html?portfolio-style=2">Next: FutureSpace Studio →</a>
+      </footer>
     </main>
   </body>
 </html>
