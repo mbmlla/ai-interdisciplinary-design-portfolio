@@ -101,7 +101,7 @@ a {
   text-align: center;
 }
 
-.preview-title-line {
+.preview-cover--paper-text {  color: var(--paper);}.preview-cover--paper-text .title-sticker {  color: var(--ink);}.preview-title-line {
   display: block;
   animation-play-state: paused;
   animation-iteration-count: infinite;
