@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An experimental hand- and audio-reactive cover study for Hearing Damage by Thom Yorke."
+    />
+    <title>Hearing Damage — Interactive Cover Study</title>
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to controls</a>
+
+    <main class="experience-shell">
+      <header class="experience-header">
+        <a href="../interactive-albums.html">← Final project</a>
+        <p>Interactive cover / published study</p>
+        <a href="../index.html?portfolio-style=2">Portfolio index →</a>
+      </header>
+
+      <section class="experience-layout" aria-labelledby="experience-title">
+        <div class="cover-column">
+          <div class="cover-heading">
+            <div>
+              <p class="eyebrow">Thom Yorke / 2009</p>
+              <h1 id="experience-title">Hearing Damage</h1>
+            </div>
+            <p>Push through the contours, compress the lettering, hold the line field open, or wake the lion with sound.</p>
+          </div>
+
+          <div
+            class="cover-stage is-idle"
+            data-stage
+            role="application"
+            aria-label="Interactive Hearing Damage cover. Move the pointer, a tracked hand, or the arrow keys to repel nearby white lines and leave an elastic contour wake. Press and drag, pinch, or hold Enter or Shift to compress only the lettering. Press Space for a line burst, or hold an open palm to keep the white lines expanded until the palm closes. During audio playback, bass makes the upper-right winged lion breathe and detected beats lift it."
+            aria-describedby="stage-instructions"
+            tabindex="0"
+          >
+            <video class="source-video" data-video muted playsinline aria-hidden="true"></video>
+            <canvas class="trail-canvas" data-trail aria-hidden="true"></canvas>
+
+            <img
+              class="cover-artwork"
+              src="assets/hearing-damage-cover.jpg"
+              alt=""
+              width="1200"
+              height="1200"
+              aria-hidden="true"
+            />
+            <svg
+              class="lion-clean-plate"
+              data-lion-clean-plate
+              viewBox="1008 190 184 175"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <clipPath id="lion-clean-crop" clipPathUnits="userSpaceOnUse">
+                  <rect x="1015" y="190" width="170" height="166" />
+                  <rect x="1034" y="350" width="39" height="16" />
+                  <rect x="1108" y="350" width="31" height="16" />
+                  <rect x="1138" y="348" width="32" height="18" />
+                </clipPath>
+                <filter
+                  id="lion-clean-key"
+                  x="1004"
+                  y="181"
+                  width="192"
+                  height="191"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lion-clean-luminance" />
+                  <feComponentTransfer in="lion-clean-luminance" result="lion-clean-keyed">
+                    <feFuncA type="linear" slope="6" intercept="-4.7" />
+                  </feComponentTransfer>
+                  <feMorphology in="lion-clean-keyed" operator="dilate" radius="1.2" result="lion-clean-expanded" />
+                  <feFlood flood-color="#ffffff" result="lion-clean-white" />
+                  <feComposite in="lion-clean-white" in2="lion-clean-expanded" operator="in" />
+                </filter>
+                <mask
+                  id="lion-clean-mask"
+                  x="1004"
+                  y="181"
+                  width="192"
+                  height="191"
+                  maskUnits="userSpaceOnUse"
+                  maskContentUnits="userSpaceOnUse"
+                  style="mask-type: alpha"
+                >
+                  <image
+                    href="assets/hearing-damage-cover.jpg"
+                    x="0"
+                    y="0"
+                    width="1200"
+                    height="1200"
+                    preserveAspectRatio="none"
+                    clip-path="url(#lion-clean-crop)"
+                    filter="url(#lion-clean-key)"
+                  />
+                </mask>
+              </defs>
+              <image
+                href="assets/hearing-damage-cover.jpg"
+                x="70"
+                y="170"
+                width="1200"
+                height="1200"
+                preserveAspectRatio="none"
+                mask="url(#lion-clean-mask)"
+              />
+            </svg>
+            <svg
+              class="lion-cutout"
+              data-lion-cutout
+              viewBox="1008 190 184 175"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <clipPath id="lion-figure-crop" clipPathUnits="userSpaceOnUse">
+                  <rect x="1015" y="190" width="170" height="166" />
+                  <rect x="1034" y="350" width="39" height="16" />
+                  <rect x="1108" y="350" width="31" height="16" />
+                  <rect x="1138" y="348" width="32" height="18" />
+                </clipPath>
+                <filter
+                  id="lion-white-key"
+                  x="1004"
+                  y="181"
+                  width="192"
+                  height="191"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="lion-luminance" />
+                  <feComponentTransfer in="lion-luminance" result="lion-key">
+                    <feFuncA type="linear" slope="6" intercept="-4.7" />
+                  </feComponentTransfer>
+                  <feFlood flood-color="#ffffff" result="lion-white" />
+                  <feComposite in="lion-white" in2="lion-key" operator="in" />
+                </filter>
+              </defs>
+              <image
+                href="assets/hearing-damage-cover.jpg"
+                x="0"
+                y="0"
+                width="1200"
+                height="1200"
+                preserveAspectRatio="none"
+                clip-path="url(#lion-figure-crop)"
+                filter="url(#lion-white-key)"
+              />
+            </svg>
+            <div class="text-mask text-mask--artist" aria-hidden="true"></div>
+            <div class="text-mask text-mask--title" aria-hidden="true"></div>
+            <div class="cover-ghost cover-ghost--artist" aria-hidden="true"></div>
+            <div class="cover-ghost cover-ghost--title" aria-hidden="true"></div>
+
+            <div class="signal-grid" aria-hidden="true"></div>
+            <div class="signal-field" data-signal-field aria-hidden="true"></div>
+            <div class="line-expansion" aria-hidden="true"></div>
+
+            <div class="damage-core" aria-hidden="true">
+              <span class="pressure-ring pressure-ring--one"></span>
+              <span class="pressure-ring pressure-ring--two"></span>
+              <span class="pressure-ring pressure-ring--three"></span>
+              <span class="pressure-ring pressure-ring--four"></span>
+              <span class="membrane">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="listener-void"></span>
+            </div>
+
+            <div class="artist-lockup" aria-label="Thom Yorke">
+              <span aria-hidden="true">THOM</span>
+              <span aria-hidden="true">YORKE</span>
+            </div>
+
+            <div class="title-lockup" aria-label="Hearing Damage">
+              <div class="title-word" data-word="HEARING" aria-hidden="true"></div>
+              <div class="title-word title-word--damage" data-word="DAMAGE" aria-hidden="true"></div>
+            </div>
+
+            <div class="spectrum" data-spectrum aria-hidden="true"></div>
+
+            <div class="hand-cursor" data-hand-cursor aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="hand-pressure" data-hand-pressure aria-hidden="true">
+              <span></span>
+            </div>
+
+            <div class="rupture-mark rupture-mark--one" aria-hidden="true"></div>
+            <div class="rupture-mark rupture-mark--two" aria-hidden="true"></div>
+            <div class="release-ring release-ring--one" aria-hidden="true"></div>
+            <div class="release-ring release-ring--two" aria-hidden="true"></div>
+            <div class="grain" aria-hidden="true"></div>
+            <div class="scanlines" aria-hidden="true"></div>
+
+            <div class="stage-meta stage-meta--top" aria-hidden="true">
+              <span data-mode-label>Pointer signal</span>
+              <span data-audio-label>Hearing Damage ready</span>
+            </div>
+            <div class="stage-meta stage-meta--bottom" aria-hidden="true">
+              <span data-gesture-label>Move to push the white lines</span>
+              <span>HD / 02</span>
+            </div>
+          </div>
+
+          <p class="stage-instructions" id="stage-instructions" data-instructions>
+            Move to push nearby white lines and leave a short elastic wake. Press and drag to compress only the lettering. Keyboard: arrows move, Enter or Shift compresses the text, and Space expands the lines.
+          </p>
+        </div>
+
+        <aside class="control-panel" id="controls" aria-labelledby="controls-title">
+          <div class="control-heading">
+            <p class="eyebrow">Live controls</p>
+            <h2 id="controls-title">Enter the signal</h2>
+          </div>
+
+          <div class="control-group" aria-labelledby="tracking-title">
+            <div class="control-group__heading">
+              <h3 id="tracking-title">01 / Tracking</h3>
+              <span class="status-dot" data-tracking-dot aria-hidden="true"></span>
+            </div>
+            <div class="button-stack">
+              <button class="control-button control-button--primary" type="button" data-start-camera>
+                Start hand tracking
+              </button>
+              <button class="control-button" type="button" data-use-pointer aria-pressed="true">
+                Use pointer instead
+              </button>
+            </div>
+            <p class="control-note">Camera frames are processed in this browser and are never displayed or uploaded.</p>
+          </div>
+
+          <div class="control-group" aria-labelledby="audio-title">
+            <div class="control-group__heading">
+              <h3 id="audio-title">02 / Audio</h3>
+              <span class="audio-meter" aria-hidden="true"><i data-audio-meter></i></span>
+            </div>
+            <label class="file-control">
+              <span>Replace the Hearing Damage audio file</span>
+              <input type="file" accept="audio/*" data-audio-file />
+            </label>
+            <div class="button-row">
+              <button class="control-button" type="button" data-play-audio>Play audio</button>
+              <button class="control-button" type="button" data-demo-toggle aria-pressed="false">
+                Demo pulse off
+              </button>
+            </div>
+            <p class="file-status" data-file-status>Hearing Damage is loaded. Select Play audio to begin.</p>
+          </div>
+
+          <div class="control-group" aria-labelledby="gesture-title">
+            <div class="control-group__heading">
+              <h3 id="gesture-title">03 / Gesture</h3>
+            </div>
+            <button class="control-button control-button--release" type="button" data-release>
+              Expand white lines
+            </button>
+          </div>
+
+          <dl class="mapping-list" aria-label="Interaction mapping">
+            <div><dt>Move</dt><dd>Repel nearby contours + leave a wake</dd></div>
+            <div><dt>Pinch</dt><dd>Compress the centered lettering only</dd></div>
+            <div><dt>Open palm</dt><dd>Hold lines open; close palm to retract</dd></div>
+            <div><dt>Bass / beats</dt><dd>Breathe + lift lion; push the line field</dd></div>
+          </dl>
+
+          <p class="live-status" data-live-status aria-live="polite">
+            Pointer mode is ready.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="experience-footer">
+        <p>Classroom interaction study. Supplied music remains the property of its rights holders and is not for redistribution.</p>
+        <p>Textural / engraved / unstable</p>
+      </footer>
+    </main>
+
+    <audio data-audio src="assets/hearing-damage.mp3" preload="metadata"></audio>
+    <noscript>This prototype needs JavaScript for tracking, audio analysis, and keyboard controls.</noscript>
+    <script type="module" src="app.js?v=16"></script>
+  </body>
+</html>
