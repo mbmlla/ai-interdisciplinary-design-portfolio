@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interaction core smoke test</title>
+  </head>
+  <body>
+    <p id="result">Running interaction-core checks…</p>
+    <script type="module">
+      import {
+        AdaptiveBeatDetector,
+        detectOpenPalm,
+        detectPinch,
+        frequencyRangeAverage,
+        pointFromLandmark,
+      } from "../interaction-core.mjs";
+
+      const result = document.querySelector("#result");
+      const assert = (condition, message) => {
+        if (!condition) throw new Error(message);
+      };
+
+      const openHand = () => {
+        const landmarks = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5, z: 0 }));
+        landmarks[0] = { x: 0.5, y: 0.9, z: 0 };
+        landmarks[9] = { x: 0.5, y: 0.58, z: 0 };
+        [
+          [5, 6, 8, 0.28],
+          [9, 10, 12, 0.43],
+          [13, 14, 16, 0.58],
+          [17, 18, 20, 0.74],
+        ].forEach(([base, joint, tip, x]) => {
+          landmarks[base] = { x, y: 0.63, z: 0 };
+          landmarks[joint] = { x, y: 0.45, z: 0 };
+          landmarks[tip] = { x, y: 0.14, z: 0 };
+        });
+        landmarks[4] = { x: 0.17, y: 0.52, z: 0 };
+        return landmarks;
+      };
+
+      try {
+        const point = pointFromLandmark({ x: 0.2, y: 0.7 });
+        assert(point.x === 0.8 && point.y === 0.7, "camera mirroring");
+
+        const landmarks = openHand();
+        landmarks[4] = { ...landmarks[8], x: landmarks[8].x + 0.04 };
+        assert(detectPinch(landmarks).isPinching, "pinch enter threshold");
+        landmarks[4] = { ...landmarks[8], x: landmarks[8].x + 0.13 };
+        assert(detectPinch(landmarks, { previous: true }).isPinching, "pinch hysteresis");
+        assert(!detectPinch(landmarks).isPinching, "pinch exit threshold");
+
+        assert(detectOpenPalm(openHand()).isOpen, "open-palm geometry");
+
+        const spectrum = new Uint8Array(16);
+        spectrum.fill(255, 2, 5);
+        assert(
+          frequencyRangeAverage(spectrum, 16000, 32, 1000, 2000) === 1,
+          "frequency-band average",
+        );
+
+        const detector = new AdaptiveBeatDetector({ cooldown: 180, sensitivity: 1.25 });
+        detector.update(0.12, 0);
+        detector.update(0.13, 100);
+        assert(detector.update(0.42, 220).isBeat, "beat transient");
+        assert(!detector.update(0.44, 260).isBeat, "beat cooldown");
+
+        document.documentElement.dataset.result = "passed";
+        result.textContent = "Passed: interaction geometry, frequency bands, and beat detection.";
+      } catch (error) {
+        document.documentElement.dataset.result = "failed";
+        result.textContent = `Failed: ${error.message}`;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="A still proof of the registered Midnight Marauders artwork layers before interaction is applied."
+    />
+    <title>Midnight Marauders — Registered Layer Proof</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --night: #05070b;
+        --cream: #f0e6cf;
+        --muted: #a5a49d;
+        --line: rgba(240, 230, 207, 0.22);
+        --red: #ef3f38;
+        --green: #35d46a;
+        --yellow: #f0c52c;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 20rem;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 15% 0%, rgba(42, 65, 105, 0.28), transparent 34rem),
+          var(--night);
+        color: var(--cream);
+      }
+
+      a {
+        color: inherit;
+        text-underline-offset: 0.22em;
+      }
+
+      main {
+        width: min(calc(100% - 2rem), 92rem);
+        margin-inline: auto;
+        padding-bottom: 4rem;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        gap: 1rem;
+        min-height: 4rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      header p {
+        margin: 0;
+        text-align: center;
+      }
+
+      header a:last-child {
+        justify-self: end;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.36fr);
+        gap: clamp(2rem, 7vw, 7rem);
+        align-items: end;
+        padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem);
+      }
+
+      .eyebrow,
+      figcaption {
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        line-height: 1.35;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.8rem;
+        color: var(--green);
+      }
+
+      h1 {
+        max-width: 12ch;
+        margin: 0;
+        font-size: clamp(3.2rem, 9vw, 9rem);
+        letter-spacing: -0.075em;
+        line-height: 0.78;
+        text-transform: uppercase;
+      }
+
+      .intro-copy {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(0.82rem, 1.2vw, 1rem);
+        line-height: 1.55;
+      }
+
+      .intro-copy strong {
+        color: var(--yellow);
+      }
+
+      .proof {
+        margin: 0 0 clamp(3rem, 7vw, 6rem);
+      }
+
+      .proof img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+      }
+
+      .layer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1rem, 2.5vw, 2.5rem);
+      }
+
+      figure {
+        min-width: 0;
+        margin: 0;
+      }
+
+      .artboard {
+        overflow: hidden;
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+        background-color: #dfdfda;
+      }
+
+      .artboard--transparent {
+        background-image:
+          linear-gradient(45deg, #d6d6d1 25%, transparent 25%),
+          linear-gradient(-45deg, #d6d6d1 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #d6d6d1 75%),
+          linear-gradient(-45deg, transparent 75%, #d6d6d1 75%);
+        background-position: 0 0, 0 0.8rem, 0.8rem -0.8rem, -0.8rem 0;
+        background-size: 1.6rem 1.6rem;
+      }
+
+      .artboard img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 0.8rem;
+      }
+
+      figcaption span:last-child {
+        color: var(--muted);
+        text-align: right;
+      }
+
+      @media (max-width: 760px) {
+        header {
+          grid-template-columns: 1fr auto;
+        }
+
+        header p {
+          display: none;
+        }
+
+        .intro {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .layer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="index.html">← Interactive prototype</a>
+        <p>Still proof / no motion applied</p>
+        <a href="../interactive-albums-preview.html">Project landing →</a>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Registered artwork layers / 640 × 640</p>
+          <h1 id="page-title">Midnight Marauders</h1>
+        </div>
+        <p class="intro-copy">
+          The visible figure and lettering are sampled from the supplied cover and kept on full-size transparent canvases.
+          <strong>The portraits hidden behind the printed artwork never existed in the flattened file,</strong> so that clean
+          background is a matched reconstruction. The outer clocks are also separated from a clock-free border so the live
+          interaction can move them without revealing duplicates underneath.
+        </p>
+      </section>
+
+      <figure class="proof">
+        <img
+          src="assets/registered-layers/midnight-layer-proof.png"
+          alt="Comparison showing the original cover, clock-free reconstructed background, clock sprite sheet, isolated figure, isolated lettering, and reassembled still."
+          width="1402"
+          height="1048"
+        />
+      </figure>
+
+      <section class="layer-grid" aria-label="Individual registered layers">
+        <figure>
+          <div class="artboard">
+            <img
+              src="assets/registered-layers/midnight-clean-plate.png"
+              alt="Reconstructed portrait background with the figure, yellow lettering, and frame clocks removed."
+              width="640"
+              height="640"
+            />
+          </div>
+          <figcaption><span>01 / Clean plate</span><span>Reconstructed hidden field</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="artboard artboard--transparent">
+            <img
+              src="assets/registered-layers/midnight-striped-body.png"
+              alt="Central striped figure isolated on transparency."
+              width="640"
+              height="640"
+            />
+          </div>
+          <figcaption><span>02 / Figure</span><span>Registered source layer</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="artboard">
+            <img
+              src="assets/registered-layers/midnight-reassembled-proof.png"
+              alt="The separated layers reassembled in their original positions."
+              width="640"
+              height="640"
+            />
+          </div>
+          <figcaption><span>03 / Reassembled</span><span>Resting-state check</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="artboard artboard--transparent">
+            <img
+              src="assets/registered-layers/midnight-type-top.png"
+              alt="Top A Tribe Called Quest lettering isolated on transparency."
+              width="640"
+              height="640"
+            />
+          </div>
+          <figcaption><span>04 / Artist type</span><span>Registered source layer</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="artboard artboard--transparent">
+            <img
+              src="assets/registered-layers/midnight-type-bottom.png"
+              alt="Midnight Marauders title lettering isolated on transparency."
+              width="640"
+              height="640"
+            />
+          </div>
+          <figcaption><span>05 / Album type</span><span>Registered source layer</span></figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>

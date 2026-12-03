@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracking and audio smoke test</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font: 16px/1.45 system-ui, sans-serif;
+        color: #111;
+        background: #f2efe8;
+      }
+
+      button {
+        margin: 0 0 16px;
+        padding: 10px 14px;
+      }
+
+      iframe {
+        width: min(100%, 1100px);
+        height: 720px;
+        border: 1px solid #111;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tracking and audio smoke test</h1>
+    <button type="button" id="run">Run combined interaction test</button>
+    <p id="result">Ready.</p>
+    <iframe
+      id="prototype"
+      src="../?tracking-test=1"
+      title="Midnight Marauders prototype test frame"
+    ></iframe>
+
+    <script>
+      const frame = document.querySelector("#prototype");
+      const runButton = document.querySelector("#run");
+      const result = document.querySelector("#result");
+      const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+      const assert = (condition, message) => {
+        if (!condition) throw new Error(message);
+      };
+
+      function openHand() {
+        const landmarks = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.62, z: 0 }));
+        landmarks[0] = { x: 0.5, y: 0.9, z: 0 };
+        landmarks[9] = { x: 0.5, y: 0.58, z: 0 };
+        [
+          [5, 6, 8, 0.28],
+          [9, 10, 12, 0.43],
+          [13, 14, 16, 0.58],
+          [17, 18, 20, 0.74],
+        ].forEach(([base, joint, tip, x]) => {
+          landmarks[base] = { x, y: 0.63, z: 0 };
+          landmarks[joint] = { x, y: 0.45, z: 0 };
+          landmarks[tip] = { x, y: 0.14, z: 0 };
+        });
+        landmarks[4] = { x: 0.17, y: 0.52, z: 0 };
+        return landmarks;
+      }
+
+      function closedHand({ x = 0.62, y = 0.48, pinch = false } = {}) {
+        const landmarks = Array.from({ length: 21 }, () => ({ x, y: y + 0.14, z: 0 }));
+        landmarks[0] = { x: 0.5, y: 0.9, z: 0 };
+        landmarks[9] = { x: 0.5, y: 0.58, z: 0 };
+        landmarks[5] = { x: 0.4, y: 0.64, z: 0 };
+        landmarks[6] = { x: 0.4, y: 0.56, z: 0 };
+        landmarks[8] = { x, y, z: 0 };
+        landmarks[4] = pinch
+          ? { x: x + 0.02, y: y + 0.01, z: 0 }
+          : { x: x < 0.5 ? 0.78 : 0.22, y: 0.72, z: 0 };
+        return landmarks;
+      }
+
+      async function run() {
+        const testApi = frame.contentWindow.__midnightMarauders;
+        assert(testApi?.injectHand, "local tracking test hook is available");
+        const initialClockRenderCount = testApi.getState().clockRenderCount;
+        const documentInFrame = frame.contentDocument;
+        const demoButton = documentInFrame.querySelector("[data-demo-toggle]");
+        const stageElement = documentInFrame.querySelector("[data-stage]");
+        const stageStyle = frame.contentWindow.getComputedStyle(stageElement);
+        assert(
+          Math.abs(Number.parseFloat(stageStyle.getPropertyValue("--cursor-alpha-base")) - 0.108) < 0.001 &&
+          Math.abs(Number.parseFloat(stageStyle.getPropertyValue("--cursor-alpha-motion")) - 0.27) < 0.001,
+          "movement cursor is 35% brighter",
+        );
+        if (!testApi.getState().audioPlaying && demoButton.getAttribute("aria-pressed") !== "true") {
+          demoButton.click();
+        }
+        await wait(160);
+        testApi.stepTestFrames(36);
+        let state = testApi.getState();
+        assert(
+          (state.audioPlaying || state.demoEnabled) && state.bands.bass > 0,
+          "audio motion remains active",
+        );
+        assert(!state.handVisible && !state.pinching, "audio motion does not activate a hand gesture");
+        assert(
+          state.plateScale > 1.003 && state.artistTypeScaleX > 1.006,
+          "audio independently moves the background and artist type",
+        );
+        assert(
+          state.figureScale === 1 && Math.abs(state.figureX) < 0.01 && state.coverTitleScaleX === 1,
+          "hand-controlled figure and printed title stay neutral without a hand",
+        );
+
+        testApi.injectHand(closedHand({ x: 0.75, y: 0.38 }));
+        testApi.stepTestFrames(8);
+        testApi.injectHand(closedHand({ x: 0.28, y: 0.62 }));
+        testApi.stepTestFrames(12);
+        state = testApi.getState();
+        assert(state.handVisible && state.mode === "camera", "tracked movement remains active");
+        assert(Math.abs(state.target.x - 0.72) < 0.04, "mirrored hand target updates");
+        assert(Math.abs(state.figureX) > 0.1 && state.figureScale === 1, "hand moves the figure without audio scaling it");
+
+        testApi.injectHand(closedHand({ x: 0.42, y: 0.46, pinch: true }));
+        testApi.stepTestFrames(6);
+        state = testApi.getState();
+        assert(state.pinching, "pinch is detected while audio motion is active");
+        assert(state.coverTitleScaleX < 0.9, "pinch compresses the printed cover title");
+        assert(state.plateScale > 1 && state.artistTypeScaleX > 1, "audio layers keep moving during a pinch");
+
+        testApi.injectHand(openHand());
+        testApi.stepTestFrames(72);
+        state = testApi.getState();
+        assert(state.clockPalmActive && state.clockMotion > 0.9, "open palm holds the clocks open");
+
+        testApi.injectHand(closedHand());
+        testApi.stepTestFrames(72);
+        state = testApi.getState();
+        assert(!state.clockPalmActive && state.clockMotion === 0, "closed palm returns the clocks");
+        assert(
+          state.clockRenderCount - initialClockRenderCount < 90,
+          "clock rendering remains throttled",
+        );
+
+        testApi.clearInjectedHand();
+        document.documentElement.dataset.result = "passed";
+        result.textContent = `Passed: brighter cursor, independent ${state.audioPlaying ? "real audio" : "demo audio"} layers, hand movement, pinch, open-palm hold, and closed-palm return.`;
+      }
+
+      runButton.addEventListener("click", async () => {
+        runButton.disabled = true;
+        result.textContent = "Running…";
+        try {
+          await run();
+        } catch (error) {
+          document.documentElement.dataset.result = "failed";
+          result.textContent = `Failed: ${error.message}`;
+        } finally {
+          runButton.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

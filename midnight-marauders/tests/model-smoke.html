@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand model smoke test</title>
+  </head>
+  <body>
+    <p id="result">Loading MediaPipe Hand Landmarker…</p>
+    <script type="module">
+      import {
+        FilesetResolver,
+        HandLandmarker,
+      } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs";
+
+      const result = document.querySelector("#result");
+      const wasm = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm";
+      const model = "../assets/hand_landmarker.task";
+
+      try {
+        const vision = await FilesetResolver.forVisionTasks(wasm);
+        const tracker = await HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: model, delegate: "GPU" },
+          runningMode: "VIDEO",
+          numHands: 1,
+        });
+        tracker.close();
+        document.documentElement.dataset.result = "passed";
+        result.textContent = "Passed: MediaPipe 1.2.3 and the local hand model initialized.";
+      } catch (error) {
+        document.documentElement.dataset.result = "failed";
+        result.textContent = `Failed: ${error.message}`;
+      }
+    </script>
+  </body>
+</html>

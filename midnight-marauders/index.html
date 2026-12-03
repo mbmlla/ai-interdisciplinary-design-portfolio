@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An experimental hand- and audio-reactive cover study for Midnight Marauders by A Tribe Called Quest."
+    />
+    <title>Midnight Marauders — Interactive Cover Study</title>
+    <link rel="stylesheet" href="styles.css?v=14" />
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to controls</a>
+
+    <main class="experience-shell">
+      <header class="experience-header">
+        <a href="../interactive-albums.html">← Final project</a>
+        <p>Interactive cover / published study</p>
+        <a href="../index.html?portfolio-style=2">Portfolio index →</a>
+      </header>
+
+      <section class="experience-layout" aria-labelledby="experience-title">
+        <div class="cover-column">
+          <div class="cover-heading">
+            <div>
+              <p class="eyebrow">Award Tour</p>
+              <h1 id="experience-title">
+                <span class="heading-word">Midnight</span>
+                <span class="heading-word">Marauders</span>
+              </h1>
+            </div>
+            <p>The separated cover artwork responds as portraits rise, the figure shifts, and the printed title compresses. Award Tour supplies the pulse.</p>
+          </div>
+
+          <div
+            class="cover-stage is-idle"
+            data-stage
+            role="application"
+            aria-label="Interactive Midnight Marauders cover. Sweep the pointer or a tracked hand across the cover to lift nearby portraits and move the striped figure. Press and drag or pinch to compress the printed Midnight Marauders title. Show an open palm to move and resize the frame clocks; close your palm to return them. Press Space to release the full cover field."
+            aria-describedby="stage-instructions"
+            tabindex="0"
+          >
+            <video class="source-video" data-video muted playsinline aria-hidden="true"></video>
+            <canvas class="trail-canvas" data-trail aria-hidden="true"></canvas>
+
+            <div class="artwork-stack" data-artwork-stack aria-hidden="true">
+              <img
+                class="cover-layer cover-layer--plate"
+                data-clean-plate
+                src="assets/registered-layers/midnight-clean-plate.png"
+                alt=""
+                width="640"
+                height="640"
+                draggable="false"
+              />
+              <img
+                class="cover-layer cover-layer--figure"
+                data-figure-layer
+                src="assets/registered-layers/midnight-striped-body.png"
+                alt=""
+                width="640"
+                height="640"
+                draggable="false"
+              />
+              <div class="clock-field" data-clock-field></div>
+              <div class="portrait-grid" data-grid></div>
+              <img
+                class="cover-layer cover-layer--type cover-layer--type-top"
+                data-artist-type-layer
+                src="assets/registered-layers/midnight-type-top.png"
+                alt=""
+                width="640"
+                height="640"
+                draggable="false"
+              />
+              <img
+                class="cover-layer cover-layer--type cover-layer--type-bottom"
+                data-album-type-layer
+                src="assets/registered-layers/midnight-type-bottom.png"
+                alt=""
+                width="640"
+                height="640"
+                draggable="false"
+              />
+            </div>
+
+            <div class="hand-cursor" data-hand-cursor aria-hidden="true">
+              <span></span>
+            </div>
+
+            <div class="release-ring release-ring--one" aria-hidden="true"></div>
+            <div class="release-ring release-ring--two" aria-hidden="true"></div>
+            <div class="grain" aria-hidden="true"></div>
+            <div class="scanlines" aria-hidden="true"></div>
+
+            <div class="stage-meta stage-meta--top" aria-hidden="true">
+              <span data-mode-label>Pointer signal</span>
+              <span data-audio-label>Demo pulse</span>
+            </div>
+            <div class="stage-meta stage-meta--bottom" aria-hidden="true">
+              <span data-gesture-label>Move into the signal</span>
+              <span>MM / 01</span>
+            </div>
+          </div>
+
+          <p class="stage-instructions" id="stage-instructions" data-instructions>
+            Sweep to lift portraits and move the figure. Press and drag to compress the printed album title. Preview the held open-palm clock motion from the controls.
+          </p>
+        </div>
+
+        <aside class="control-panel" id="controls" aria-labelledby="controls-title">
+          <div class="control-heading">
+            <p class="eyebrow">Live controls</p>
+            <h2 id="controls-title">Control the signal</h2>
+          </div>
+
+          <div class="control-group" aria-labelledby="tracking-title">
+            <div class="control-group__heading">
+              <h3 id="tracking-title">01 / Tracking</h3>
+              <span class="status-dot" data-tracking-dot aria-hidden="true"></span>
+            </div>
+            <div class="button-stack">
+              <button class="control-button control-button--primary" type="button" data-start-camera>
+                Start hand tracking
+              </button>
+              <button class="control-button" type="button" data-use-pointer aria-pressed="true">
+                Use pointer instead
+              </button>
+            </div>
+            <p class="control-note">Camera frames are processed in this browser and are never displayed or uploaded.</p>
+          </div>
+
+          <div class="control-group" aria-labelledby="audio-title">
+            <div class="control-group__heading">
+              <h3 id="audio-title">02 / Audio</h3>
+              <span class="audio-meter" aria-hidden="true"><i data-audio-meter></i></span>
+            </div>
+            <label class="file-control">
+              <span>Replace the Award Tour audio file</span>
+              <input type="file" accept="audio/*" data-audio-file />
+            </label>
+            <div class="button-row">
+              <button class="control-button" type="button" data-play-audio>Play audio</button>
+              <button class="control-button" type="button" data-demo-toggle aria-pressed="false">
+                Demo pulse off
+              </button>
+            </div>
+            <p class="file-status" data-file-status>Award Tour is loaded. Select Play audio to begin.</p>
+          </div>
+
+          <div class="control-group" aria-labelledby="gesture-title">
+            <div class="control-group__heading">
+              <h3 id="gesture-title">03 / Gesture</h3>
+            </div>
+            <button class="control-button control-button--release" type="button" data-release aria-pressed="false">
+              Preview open-palm clocks
+            </button>
+          </div>
+
+          <dl class="mapping-list" aria-label="Interaction mapping">
+            <div><dt>Move</dt><dd>Lift portraits + shift figure</dd></div>
+            <div><dt>Pinch</dt><dd>Compress printed album title</dd></div>
+            <div><dt>Open palm</dt><dd>Move + resize frame clocks until closed</dd></div>
+            <div><dt>Bass / beats / mids</dt><dd>Push background depth + bounce artist type</dd></div>
+            <div><dt>Treble</dt><dd>Increase the cover grain</dd></div>
+          </dl>
+
+          <p class="live-status" data-live-status aria-live="polite">
+            Pointer mode is ready.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="experience-footer">
+        <p>Classroom interaction study. Supplied music remains the property of its rights holders and is not for redistribution.</p>
+        <p>Cool / bouncy / nocturnal</p>
+      </footer>
+    </main>
+
+    <audio data-audio src="assets/award-tour.mp3" preload="metadata"></audio>
+    <noscript>This prototype needs JavaScript for tracking, audio analysis, and keyboard controls.</noscript>
+    <script type="module" src="app.js?v=13"></script>
+  </body>
+</html>
