@@ -2,6 +2,19 @@
   max-width: 12ch;
 }
 
+.interactive-album-landing .project-masthead h1 .interactive-title-word {
+  display: inline;
+  letter-spacing: -0.045em;
+}
+
+.final-project-copy > p + p {
+  margin-top: 1.25rem;
+}
+
+.final-project-details {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
 .album-choice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -123,6 +136,113 @@
   text-align: right;
 }
 
+.process-proof {
+  margin: 0;
+}
+
+.process-proof img {
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.process-proof figcaption {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.process-proof figcaption span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.process-proof figcaption p {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.final-process-grid {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.final-process-grid .level-card,
+.credit-grid .level-card {
+  min-height: 21rem;
+}
+
+.final-process-grid .level-card h3,
+.credit-grid .level-card h3 {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.final-process-grid .level-card p:last-child,
+.credit-card p:last-child {
+  font-size: 0.86rem;
+  line-height: 1.62;
+}
+
+.revision-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+.revision-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--ink);
+  background: rgba(5, 5, 5, 0.035);
+}
+
+.revision-card--final {
+  border-top-color: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.revision-card h3 {
+  max-width: 14ch;
+  margin: clamp(3rem, 7vw, 6rem) 0 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.revision-card ul {
+  display: grid;
+  gap: 0.85rem;
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  padding-left: 1.1rem;
+}
+
+.revision-card li {
+  padding-left: 0.2rem;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.credit-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.credit-card p:last-child {
+  margin-top: auto;
+}
+
 @media (max-width: 50rem) {
   .album-choice-grid {
     grid-template-columns: 1fr;
@@ -135,6 +255,29 @@
 
   .album-choice-grid--three .album-choice h3 {
     font-size: clamp(3rem, 12vw, 5.5rem);
+  }
+
+  .process-proof figcaption,
+  .revision-comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .process-proof figcaption {
+    gap: 0.65rem;
+  }
+
+  .final-process-grid .level-card,
+  .credit-grid .level-card {
+    min-height: 15rem;
+  }
+
+  .final-process-grid .level-card h3,
+  .credit-grid .level-card h3 {
+    margin-top: 3rem;
+  }
+
+  .credit-card p:last-child {
+    margin-top: 1.5rem;
   }
 }
 

@@ -9,7 +9,7 @@
     />
     <title>Final Project: Interactive Album — Bella Maguire</title>
     <link rel="stylesheet" href="project-style-preview.css?v=20261202" />
-    <link rel="stylesheet" href="interactive-albums-preview.css?v=4" />
+    <link rel="stylesheet" href="interactive-albums-preview.css?v=6" />
   </head>
   <body>
     <main class="project-style-shell interactive-album-landing">
@@ -35,7 +35,7 @@
 
         <h1 id="album-landing-title">
           <span>Final Project:</span>
-          <span>Interactive Album</span>
+          <span><span class="interactive-title-word">Interactive</span> Album</span>
         </h1>
 
         <div class="project-masthead__meta">
@@ -45,16 +45,50 @@
         </div>
       </header>
 
-      <section class="project-panel project-section" aria-labelledby="albums-title">
+      <section class="project-panel project-section" aria-labelledby="concept-title">
+        <div class="project-copy-grid">
+          <div class="project-copy">
+            <p class="eyebrow">Concept / 01</p>
+            <h2 id="concept-title">Make the<br />Cover Respond</h2>
+          </div>
+
+          <div class="project-copy final-project-copy">
+            <p>
+              I designed three interactive album covers that treat familiar
+              artwork as an interface. Hand movement, pinching, an open or
+              closed palm, and the recording itself control different parts of
+              each composition.
+            </p>
+            <p>
+              The intended experience begins with the recognizable cover at
+              rest. As the user moves or starts the track, the artwork reveals
+              its structure through motion that stays inside the cover instead
+              of reading as an effect placed on top of it.
+            </p>
+
+            <dl class="detail-list final-project-details">
+              <div><dt>Gesture</dt><dd>Move, pinch, and open or close the palm</dd></div>
+              <div><dt>Sound</dt><dd>Bass, mids, treble, and detected beats</dd></div>
+              <div><dt>Access</dt><dd>Camera, pointer, and keyboard controls</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="project-panel project-section"
+        id="finished-work"
+        aria-labelledby="albums-title"
+      >
         <header class="project-section__heading">
           <div>
-            <p class="eyebrow">Interactive studies / 01</p>
+            <p class="eyebrow">Finished work / 02</p>
             <h2 id="albums-title">Choose a<br />Cover</h2>
           </div>
           <p>
-            Three hand- and audio-reactive album-cover studies. Choose a cover,
-            then use hand tracking, a pointer, or the keyboard to move through
-            the artwork.
+            Open any of the three playable studies, start the music, and use
+            hand tracking, a pointer, or the keyboard to move through the
+            artwork.
           </p>
         </header>
 
@@ -147,6 +181,186 @@
               </span>
             </div>
           </a>
+        </div>
+      </section>
+
+      <section class="project-panel project-section" aria-labelledby="process-title">
+        <header class="project-section__heading">
+          <div>
+            <p class="eyebrow">Process + revisions / 03</p>
+            <h2 id="process-title">From Overlay<br />to Artwork</h2>
+          </div>
+          <p>
+            The interaction began as one prototype, then became a reusable
+            system built from pixel-derived pieces of the supplied covers.
+          </p>
+        </header>
+
+        <figure class="process-proof">
+          <img
+            src="midnight-marauders/assets/registered-layers/midnight-layer-proof.png"
+            alt="Process proof showing the original Midnight Marauders cover separated into a clockless portrait plate, clock sprite sheet, striped figure, yellow lettering, and a reassembled cover"
+            width="1402"
+            height="1048"
+            loading="lazy"
+          />
+          <figcaption>
+            <span>Registered layer proof / Midnight Marauders</span>
+            <p>
+              The cover was separated into a clean plate, 72 frame clocks, the
+              central figure, and printed type so each part could move and
+              still return to its exact resting position.
+            </p>
+          </figcaption>
+        </figure>
+
+        <div class="level-grid final-process-grid">
+          <article class="level-card">
+            <p class="level-card__number">01 / Interaction prototype</p>
+            <h3>Test the gesture language</h3>
+            <p>
+              I began with one Midnight Marauders study to test hand movement,
+              pinch, open-palm states, and live audio analysis.
+            </p>
+          </article>
+          <article class="level-card">
+            <p class="level-card__number">02 / Artwork rebuild</p>
+            <h3>Return to the source cover</h3>
+            <p>
+              Effects that felt detached were replaced with source-pixel
+              portraits, clocks, figures, lettering, contour lines, strings,
+              and grave markers.
+            </p>
+          </article>
+          <article class="level-card">
+            <p class="level-card__number">03 / Final system</p>
+            <h3>Give each input one role</h3>
+            <p>
+              Hand-controlled and audio-controlled layers were separated, palm
+              states became held gestures, and motion was tuned cover by cover.
+            </p>
+          </article>
+        </div>
+
+        <div class="project-action-row">
+          <a class="project-action" href="midnight-marauders/layer-preview.html">
+            View the full layer proof
+          </a>
+        </div>
+      </section>
+
+      <section class="project-panel project-section" aria-labelledby="revision-title">
+        <header class="project-section__heading">
+          <div>
+            <p class="eyebrow">Updated assignment / 04</p>
+            <h2 id="revision-title">What<br />Changed</h2>
+          </div>
+          <p>
+            The final project expands the earlier single-cover prototype and
+            makes the interaction more faithful, legible, and accessible.
+          </p>
+        </header>
+
+        <div class="revision-comparison">
+          <article class="revision-card">
+            <p class="eyebrow">Earlier version</p>
+            <h3>One inspired prototype</h3>
+            <ul>
+              <li>One Midnight Marauders interaction study</li>
+              <li>Reconstructed graphics and effects that could read as overlays</li>
+              <li>Hand and audio responses sometimes competed for the same elements</li>
+              <li>Large gesture states returned before the user was finished</li>
+            </ul>
+          </article>
+
+          <article class="revision-card revision-card--final">
+            <p class="eyebrow">Final version</p>
+            <h3>Three original-cover studies</h3>
+            <ul>
+              <li>Three playable covers connected through one portfolio page</li>
+              <li>Pixel-derived layers registered to the supplied artwork</li>
+              <li>Separate visual roles for gesture, bass, beats, mids, and treble</li>
+              <li>Held palm states plus pointer and keyboard fallbacks</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="project-panel project-section" aria-labelledby="reflection-title">
+        <div class="project-copy-grid">
+          <div class="project-copy">
+            <p class="eyebrow">Reflection / 05</p>
+            <h2 id="reflection-title">What I<br />Learned</h2>
+          </div>
+
+          <div class="project-copy final-project-copy">
+            <p>
+              The most important lesson was that more movement did not
+              automatically make the interaction stronger. The best revisions
+              made each response specific to the printed artwork: clocks travel
+              around a frame, contour lines expand, strings break, and lettering
+              compresses without distorting its surrounding shape.
+            </p>
+            <p>
+              Balancing hand tracking and audio response was the main challenge.
+              When both systems moved the same element, the result became hard
+              to read. Separating their responsibilities made the feedback feel
+              intentional while allowing each album to keep its own identity.
+            </p>
+            <p>
+              Camera response still depends on browser permission, lighting,
+              and hand framing, so pointer and keyboard controls remain part of
+              the final experience rather than an afterthought.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-panel project-section" aria-labelledby="credits-title">
+        <header class="project-section__heading">
+          <div>
+            <p class="eyebrow">AI + asset acknowledgment / 06</p>
+            <h2 id="credits-title">Tools, Assets<br />+ Decisions</h2>
+          </div>
+          <p>
+            This is my interaction design and art direction applied to credited
+            source material for a classroom study.
+          </p>
+        </header>
+
+        <div class="level-grid credit-grid">
+          <article class="level-card credit-card">
+            <p class="level-card__number">My creative decisions</p>
+            <h3>Direction + editing</h3>
+            <p>
+              I selected the albums, songs, and mood words; defined the gesture
+              mappings; chose which visual elements should move; evaluated each
+              prototype; and directed the final fidelity, motion strength,
+              timing, fallbacks, and navigation.
+            </p>
+          </article>
+          <article class="level-card credit-card">
+            <p class="level-card__number">AI support</p>
+            <h3>ChatGPT + Codex</h3>
+            <p>
+              OpenAI tools supported interaction ideation, HTML/CSS/JavaScript
+              prototyping, debugging, browser testing, and the workflow used to
+              isolate pixel-derived cover layers. I reviewed the output and made
+              the final creative and editorial decisions.
+            </p>
+          </article>
+          <article class="level-card credit-card">
+            <p class="level-card__number">External tools + media</p>
+            <h3>Tracking, artwork + audio</h3>
+            <p>
+              MediaPipe Tasks Vision and its Hand Landmarker model provide
+              browser-based tracking, and the browser's Web Audio API analyzes
+              playback locally. The original album artwork and recordings
+              belong to A Tribe Called Quest, Thom Yorke, Metallica, and their
+              respective rights holders; they are credited classroom-study
+              source material, not my original artwork or music.
+            </p>
+          </article>
         </div>
       </section>
 
