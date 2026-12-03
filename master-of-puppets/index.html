@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An experimental hand- and audio-reactive cover study for Master of Puppets by Metallica."
+    />
+    <title>Master of Puppets — Interactive Cover Study</title>
+    <link rel="stylesheet" href="styles.css?v=1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to controls</a>
+
+    <main class="experience-shell">
+      <header class="experience-header">
+        <a href="../interactive-albums.html">← Final project</a>
+        <p>Interactive cover / published study</p>
+        <a href="../index.html?portfolio-style=2">Portfolio index →</a>
+      </header>
+
+      <section class="experience-layout" aria-labelledby="experience-title">
+        <div class="cover-column">
+          <div class="cover-heading">
+            <div>
+              <p class="eyebrow">Metallica / 1986</p>
+              <h1 id="experience-title">Master of Puppets</h1>
+            </div>
+            <p>The cover becomes a tension system: strings pull, crosses answer, and the horizon absorbs the track.</p>
+          </div>
+
+          <div
+            class="cover-stage is-idle"
+            data-stage
+            role="application"
+            aria-label="Interactive Master of Puppets cover. Move the pointer or a tracked hand to bend the original string field and pull nearby crosses. Press and drag or pinch to tighten the strings and compress both the Metallica logo and the bottom album title inward from every side. Press Space for a brief release, or hold an open palm to keep the strings broken until the palm closes."
+            aria-describedby="stage-instructions"
+            tabindex="0"
+          >
+            <video class="source-video" data-video muted playsinline aria-hidden="true"></video>
+            <img
+              class="cover-fallback"
+              data-cover-source
+              src="assets/master-of-puppets-cover.webp"
+              alt=""
+              width="1050"
+              height="1050"
+              draggable="false"
+              aria-hidden="true"
+            />
+            <canvas class="cover-canvas" data-cover-canvas aria-hidden="true"></canvas>
+            <div class="canvas-fallback" data-canvas-fallback hidden>
+              The cover is shown in its original form because image separation is unavailable in this browser.
+            </div>
+
+            <div class="stage-meta stage-meta--top" aria-hidden="true">
+              <span data-mode-label>Pointer tension</span>
+              <span data-audio-label>Master of Puppets ready</span>
+            </div>
+            <div class="stage-meta stage-meta--bottom" aria-hidden="true">
+              <span data-gesture-label>Move into the strings</span>
+              <span>MOP / 03</span>
+            </div>
+          </div>
+
+          <p class="stage-instructions" id="stage-instructions" data-instructions>
+            Move to pull strings and crosses. Press and drag to tighten the field. Press Space to break control.
+          </p>
+        </div>
+
+        <aside class="control-panel" id="controls" aria-labelledby="controls-title">
+          <div class="control-heading">
+            <p class="eyebrow">Live controls</p>
+            <h2 id="controls-title">Control the tension</h2>
+          </div>
+
+          <div class="control-group" aria-labelledby="tracking-title">
+            <div class="control-group__heading">
+              <h3 id="tracking-title">01 / Tracking</h3>
+              <span class="status-dot" data-tracking-dot aria-hidden="true"></span>
+            </div>
+            <div class="button-stack">
+              <button class="control-button control-button--primary" type="button" data-start-camera>
+                Start hand tracking
+              </button>
+              <button class="control-button" type="button" data-use-pointer aria-pressed="true">
+                Use pointer instead
+              </button>
+            </div>
+            <p class="control-note">Camera frames are processed in this browser and are never displayed or uploaded.</p>
+          </div>
+
+          <div class="control-group" aria-labelledby="audio-title">
+            <div class="control-group__heading">
+              <h3 id="audio-title">02 / Audio</h3>
+              <span class="audio-meter" aria-hidden="true"><i data-audio-meter></i></span>
+            </div>
+            <label class="file-control">
+              <span>Replace the Master of Puppets audio file</span>
+              <input type="file" accept="audio/*" data-audio-file />
+            </label>
+            <div class="button-row">
+              <button class="control-button" type="button" data-play-audio>Play audio</button>
+              <button class="control-button" type="button" data-demo-toggle aria-pressed="false">
+                Demo pulse off
+              </button>
+            </div>
+            <p class="file-status" data-file-status>Master of Puppets is loaded. Select Play audio to begin.</p>
+          </div>
+
+          <div class="control-group" aria-labelledby="gesture-title">
+            <div class="control-group__heading">
+              <h3 id="gesture-title">03 / Gesture</h3>
+            </div>
+            <button class="control-button control-button--release" type="button" data-release>
+              Break the strings
+            </button>
+          </div>
+
+          <dl class="mapping-list" aria-label="Interaction mapping">
+            <div><dt>Move</dt><dd>Bow strings + pull nearby crosses</dd></div>
+            <div><dt>Pinch</dt><dd>Compress both titles from every side</dd></div>
+            <div><dt>Open palm</dt><dd>Hold the break until the palm closes</dd></div>
+            <div><dt>Bass / beats</dt><dd>Lift graves + snap strings</dd></div>
+          </dl>
+
+          <p class="live-status" data-live-status aria-live="polite">
+            Pointer mode is ready.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="experience-footer">
+        <p>Classroom interaction study. Supplied artwork and music remain the property of their rights holders and are not for redistribution.</p>
+        <p>Ominous / controlled / explosive</p>
+      </footer>
+    </main>
+
+    <audio data-audio src="assets/master-of-puppets.mp3" preload="metadata"></audio>
+    <noscript>The original cover remains visible, but tracking and audio response require JavaScript.</noscript>
+    <script type="module" src="app.js?v=6"></script>
+  </body>
+</html>

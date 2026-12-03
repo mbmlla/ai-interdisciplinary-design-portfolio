@@ -8,6 +8,14 @@
   gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 2vw, 1.8rem);
 }
 
+.album-choice-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.album-choice-grid--three .album-choice h3 {
+  font-size: clamp(2.4rem, 4vw, 4.2rem);
+}
+
 .album-choice {
   display: flex;
   min-width: 0;
@@ -122,6 +130,10 @@
   }
 
   .album-choice h3 {
+    font-size: clamp(3rem, 12vw, 5.5rem);
+  }
+
+  .album-choice-grid--three .album-choice h3 {
     font-size: clamp(3rem, 12vw, 5.5rem);
   }
 }
