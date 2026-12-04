@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Bella Maguire B monogram</title>
+  <rect width="64" height="64" fill="#0000FF" />
+  <path
+    transform="matrix(1.2 0 0 1.2 8.6 -6.4)"
+    fill="#DED8CC"
+    fill-rule="evenodd"
+    d="M6 12h13c8 0 12 4 12 10 0 4-2 7-6 9 5 2 8 5 8 10 0 7-5 11-14 11H6V12Zm8 7v9h4c4 0 6-1.5 6-4.5S22 19 18 19h-4Zm0 15v11h5c4 0 6-2 6-5.5S23 34 19 34h-5Z"
+  />
+</svg>
